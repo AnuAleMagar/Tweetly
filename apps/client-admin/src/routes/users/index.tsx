@@ -185,15 +185,27 @@ export const Route = createFileRoute("/users/")({
 	component: UsersPage,
 });
 
-const mockUsers = [
+type MockUserRow = {
+	id: string;
+	username: string;
+	displayName: string;
+	email: string;
+	avatarUrl: string | null;
+	role: "user" | "admin" | "moderator";
+	status: "active" | "banned";
+	postCount: number;
+	joinedAt: string;
+};
+
+const mockUsers: MockUserRow[] = [
 	{
 		id: "1",
 		username: "alice",
 		displayName: "Alice Johnson",
 		email: "alice@test.com",
 		avatarUrl: null,
-		role: "user" as const,
-		status: "active" as const,
+		role: "user",
+		status: "active",
 		postCount: 3,
 		joinedAt: "2026-01-28",
 	},
@@ -203,8 +215,8 @@ const mockUsers = [
 		displayName: "Bob Smith",
 		email: "bob@test.com",
 		avatarUrl: null,
-		role: "user" as const,
-		status: "active" as const,
+		role: "user",
+		status: "active",
 		postCount: 2,
 		joinedAt: "2026-01-28",
 	},
@@ -214,8 +226,8 @@ const mockUsers = [
 		displayName: "Charlie Brown",
 		email: "charlie@test.com",
 		avatarUrl: null,
-		role: "user" as const,
-		status: "active" as const,
+		role: "user",
+		status: "active",
 		postCount: 2,
 		joinedAt: "2026-01-28",
 	},
@@ -225,8 +237,8 @@ const mockUsers = [
 		displayName: "Diana Ross",
 		email: "diana@test.com",
 		avatarUrl: null,
-		role: "user" as const,
-		status: "active" as const,
+		role: "user",
+		status: "active",
 		postCount: 2,
 		joinedAt: "2026-01-29",
 	},
@@ -236,8 +248,8 @@ const mockUsers = [
 		displayName: "Admin User",
 		email: "admin@chirp.test",
 		avatarUrl: null,
-		role: "admin" as const,
-		status: "active" as const,
+		role: "admin",
+		status: "active",
 		postCount: 0,
 		joinedAt: "2026-01-27",
 	},
@@ -247,8 +259,8 @@ const mockUsers = [
 		displayName: "Moderator User",
 		email: "moderator@chirp.test",
 		avatarUrl: null,
-		role: "moderator" as const,
-		status: "active" as const,
+		role: "moderator",
+		status: "active",
 		postCount: 0,
 		joinedAt: "2026-01-27",
 	},

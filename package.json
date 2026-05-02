@@ -8,7 +8,7 @@
 	},
 	"scripts": {
 		"prepare": "simple-git-hooks",
-		"ci": "pnpm exec biome ci apps packages tooling biome.json package.json pnpm-workspace.yaml turbo.json && pnpm exec turbo run typecheck test build --continue=never",
+		"ci:all": "pnpm exec biome ci apps packages tooling biome.json package.json pnpm-workspace.yaml turbo.json && pnpm exec turbo run typecheck test build --continue=never",
 		"build": "turbo run build",
 		"dev": "turbo run dev",
 		"dev:user": "turbo run dev --filter=@chirp/client-user",
