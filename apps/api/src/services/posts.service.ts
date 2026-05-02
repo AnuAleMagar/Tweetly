@@ -25,7 +25,11 @@ export interface GetPostsOptions {
 
 async function getPostCounts(postId: string, userId?: string) {
 	const m = await getPostCountsForPostIds([postId], userId);
-	return m.get(postId)!;
+	const row = m.get(postId);
+	if (!row) {
+		throw new Error(`Missing aggregated counts for post ${postId}`);
+	}
+	return row;
 }
 
 export async function createPost(input: CreatePostInput) {

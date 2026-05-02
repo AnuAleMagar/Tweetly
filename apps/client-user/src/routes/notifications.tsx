@@ -134,10 +134,6 @@ function NotificationsPage() {
 	const [loading, setLoading] = useState(true);
 	const [markingAll, setMarkingAll] = useState(false);
 
-	useEffect(() => {
-		loadData();
-	}, []);
-
 	const loadData = async () => {
 		try {
 			const currentUser = await getCurrentUser();
@@ -153,6 +149,10 @@ function NotificationsPage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, []);
 
 	const handleMarkAllAsRead = async () => {
 		if (markingAll) return;

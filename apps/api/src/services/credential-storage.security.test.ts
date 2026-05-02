@@ -24,9 +24,7 @@ import { hashPassword, verifyPassword } from "./utils";
 const { users } = schema;
 
 /** Frozen vector: SHA-256("password123" + "salt") hex — the pre-fix storage format. */
-const LEGACY_SHA256_PASSWORD123 = createHash("sha256")
-	.update("password123salt")
-	.digest("hex");
+const LEGACY_SHA256_PASSWORD123 = createHash("sha256").update("password123salt").digest("hex");
 
 function isStrongPasswordHash(encoded: string): boolean {
 	// Argon2 (PHC) or bcrypt modular crypt format — not fast unsalted SHA-256 hex.
@@ -69,7 +67,7 @@ describe("SEC-001 credential storage — secure hashing requirements", () => {
 
 		const row = await db.select().from(users).where(eq(users.id, userId)).get();
 		expect(row).toBeDefined();
-		expect(isStrongPasswordHash(row!.passwordHash)).toBe(true);
+		expect(isStrongPasswordHash(row?.passwordHash)).toBe(true);
 	});
 });
 

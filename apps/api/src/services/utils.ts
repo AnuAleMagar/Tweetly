@@ -7,7 +7,7 @@ const BCRYPT_COST = 12;
 const LEGACY_SHA256_HEX = /^[a-f0-9]{64}$/i;
 
 function digestLegacySha256(password: string): Buffer {
-	return createHash("sha256").update(password + "salt").digest();
+	return createHash("sha256").update(`${password}salt`).digest();
 }
 
 export function isLegacyPasswordHash(stored: string): boolean {

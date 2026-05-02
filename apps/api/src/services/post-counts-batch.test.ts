@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { createTestFollow, createTestPost, createTestUser } from "../../tests/helpers";
 import { db, schema } from "../db";
-import { generateId } from "./utils";
 import { getBookmarkedPosts } from "./bookmarks.service";
 import { getHomeFeed } from "./feed.service";
 import { postCountsBatch } from "./post-counts-batch";
 import { getUserPosts } from "./posts.service";
+import { generateId } from "./utils";
 
 const { bookmarks } = schema;
 

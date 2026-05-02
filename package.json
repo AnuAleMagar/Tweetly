@@ -3,15 +3,20 @@
 	"version": "1.0.0",
 	"private": true,
 	"packageManager": "pnpm@9.15.0",
+	"engines": {
+		"node": ">=20"
+	},
 	"scripts": {
+		"prepare": "simple-git-hooks",
+		"ci": "pnpm exec biome ci apps packages tooling biome.json package.json pnpm-workspace.yaml turbo.json && pnpm exec turbo run typecheck test build --continue=never",
 		"build": "turbo run build",
 		"dev": "turbo run dev",
 		"dev:user": "turbo run dev --filter=@chirp/client-user",
 		"dev:admin": "turbo run dev --filter=@chirp/client-admin",
 		"dev:api": "turbo run dev --filter=@chirp/api",
 		"lint": "turbo run lint",
-		"lint:fix": "biome check --write .",
-		"format": "biome format --write .",
+		"lint:fix": "biome check --write apps packages tooling biome.json package.json pnpm-workspace.yaml turbo.json",
+		"format": "biome format --write apps packages tooling biome.json package.json pnpm-workspace.yaml turbo.json",
 		"typecheck": "turbo run typecheck",
 		"test": "turbo run test",
 		"test:unit": "turbo run test:unit",
@@ -25,10 +30,18 @@
 		"db:seed": "turbo run db:seed",
 		"clean": "rm -rf node_modules .turbo apps/*/{.turbo,.output,.vinxi,.tanstack,dist,node_modules/.vite,node_modules/.cache,playwright-report,test-results,blob-report} packages/*/{.turbo,dist,node_modules/.cache} packages/*/generated/*.ts"
 	},
+	"lint-staged": {
+		"*.{ts,tsx,js,jsx,cjs,mjs,json}": "biome check --write --files-ignore-unknown=true --no-errors-on-unmatched"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "pnpm lint-staged"
+	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.11",
-		"@playwright/test": "^1.57.0",
 		"@faker-js/faker": "^9.3.0",
+		"@playwright/test": "^1.57.0",
+		"lint-staged": "^16.4.0",
+		"simple-git-hooks": "^2.13.1",
 		"turbo": "^2.3.3",
 		"typescript": "^5.7.2",
 		"vitest": "^3.0.5"

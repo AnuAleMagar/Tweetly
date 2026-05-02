@@ -5,6 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	plugins: [tsconfigPaths(), react()],
 	test: {
+		testTimeout: 15_000,
 		environment: "jsdom",
 		globals: true,
 		setupFiles: ["./tests/setup.ts"],

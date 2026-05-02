@@ -130,17 +130,8 @@ vi.mock("../src/db", async () => {
 
 beforeEach(async () => {
 	const { db, schema } = await import("../src/db");
-	const {
-		auditLogs,
-		reports,
-		notifications,
-		bookmarks,
-		follows,
-		likes,
-		comments,
-		posts,
-		users,
-	} = schema;
+	const { auditLogs, reports, notifications, bookmarks, follows, likes, comments, posts, users } =
+		schema;
 
 	await db.delete(auditLogs);
 	await db.delete(reports);

@@ -125,10 +125,6 @@ function HomePage() {
 	const [user, setUser] = useState<any>(null);
 	const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
-		loadData();
-	}, []);
-
 	const loadData = async () => {
 		try {
 			const [currentUser, feedPosts] = await Promise.all([
@@ -143,6 +139,10 @@ function HomePage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, []);
 
 	if (!user && !loading) {
 		return (

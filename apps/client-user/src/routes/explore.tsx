@@ -62,10 +62,6 @@ function ExplorePage() {
 	const [user, setUser] = useState<any>(null);
 	const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
-		loadData();
-	}, []);
-
 	const loadData = async () => {
 		try {
 			const [currentUser, feedPosts] = await Promise.all([
@@ -80,6 +76,10 @@ function ExplorePage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, []);
 
 	return (
 		<div {...stylex.props(styles.container)}>

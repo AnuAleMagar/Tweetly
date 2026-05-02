@@ -109,10 +109,6 @@ function BookmarksPage() {
 	const [user, setUser] = useState<any>(null);
 	const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
-		loadData();
-	}, []);
-
 	const loadData = async () => {
 		try {
 			const currentUser = await getCurrentUser();
@@ -128,6 +124,10 @@ function BookmarksPage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, []);
 
 	if (loading) {
 		return (

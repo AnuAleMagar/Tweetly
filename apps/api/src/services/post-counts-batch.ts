@@ -99,5 +99,7 @@ export const postCountsBatch = {
 	},
 };
 
-export const getPostCountsForPostIds = postCountsBatch.getPostCountsForPostIds.bind(postCountsBatch);
-export const attachPostCountsToPosts = postCountsBatch.attachPostCountsToPosts.bind(postCountsBatch);
+export const getPostCountsForPostIds =
+	postCountsBatch.getPostCountsForPostIds.bind(postCountsBatch);
+export const attachPostCountsToPosts =
+	postCountsBatch.attachPostCountsToPosts.bind(postCountsBatch);

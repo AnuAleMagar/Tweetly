@@ -46,10 +46,6 @@ export function BookmarkButton({ postId, initialBookmarked = false }: BookmarkBu
 	const [bookmarked, setBookmarked] = useState(initialBookmarked);
 	const [loading, setLoading] = useState(false);
 
-	useEffect(() => {
-		loadBookmarkStatus();
-	}, [postId]);
-
 	const loadBookmarkStatus = async () => {
 		try {
 			const status = await getBookmarkStatus({ data: postId });
@@ -59,6 +55,10 @@ export function BookmarkButton({ postId, initialBookmarked = false }: BookmarkBu
 			console.error("Failed to load bookmark status:", error);
 		}
 	};
+
+	useEffect(() => {
+		loadBookmarkStatus();
+	}, [postId]);
 
 	const handleToggle = async () => {
 		if (loading) return;

@@ -194,6 +194,7 @@ export function NotificationItem({ notification, onRead, onDelete }: Notificatio
 	const preview = getPreview();
 
 	return (
+		// biome-ignore lint/a11y/useSemanticElements: Row contains a nested delete <button>; an outer <button> would be invalid HTML.
 		<div
 			{...stylex.props(styles.item, !notification.read && styles.itemUnread)}
 			onClick={handleClick}

@@ -172,10 +172,6 @@ function UserProfilePage() {
 	const [followingCount, setFollowingCount] = useState(0);
 	const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
-		loadData();
-	}, [username]);
-
 	const loadData = async () => {
 		try {
 			const [profileUser, userPosts, currentU, followers, following] = await Promise.all([
@@ -196,6 +192,10 @@ function UserProfilePage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, [username]);
 
 	if (loading) {
 		return (

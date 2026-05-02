@@ -139,8 +139,8 @@ describe("AuthService", () => {
 
 			const row = await db.select().from(users).where(eq(users.id, id)).get();
 			expect(row).toBeDefined();
-			expect(isLegacyPasswordHash(row!.passwordHash)).toBe(false);
-			await expect(verifyPassword(password, row!.passwordHash)).resolves.toBe(true);
+			expect(isLegacyPasswordHash(row?.passwordHash)).toBe(false);
+			await expect(verifyPassword(password, row?.passwordHash)).resolves.toBe(true);
 		});
 	});
 

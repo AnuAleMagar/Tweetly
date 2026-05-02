@@ -20,10 +20,6 @@ function PostPage() {
 	const [user, setUser] = useState<any>(null);
 	const [loading, setLoading] = useState(true);
 
-	useEffect(() => {
-		loadData();
-	}, [postId]);
-
 	const loadData = async () => {
 		try {
 			const [currentUser, postData, commentsData] = await Promise.all([
@@ -40,6 +36,10 @@ function PostPage() {
 			setLoading(false);
 		}
 	};
+
+	useEffect(() => {
+		loadData();
+	}, [postId]);
 
 	if (loading) {
 		return (
