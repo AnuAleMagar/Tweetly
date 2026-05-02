@@ -6,14 +6,13 @@ vi.mock("../src/db", async () => {
 	const { createClient } = await import("@libsql/client");
 	const schema = await import("@chirp/db-schema");
 
-	// Create a unique in-memory database for each test file
 	const client = createClient({
 		url: ":memory:",
 	});
 
 	const db = drizzle(client, { schema });
 
-	// Create tables
+	// Create tables (mirror Drizzle migrations for test isolation)
 	await client.execute(`
 		CREATE TABLE IF NOT EXISTS users (
 			id TEXT PRIMARY KEY,
@@ -129,17 +128,27 @@ vi.mock("../src/db", async () => {
 	return { db, schema, client };
 });
 
-// Clean up database before each test
 beforeEach(async () => {
-	const { client } = await import("../src/db");
-	// Clear all tables in reverse order of dependencies
-	await (client as any).execute("DELETE FROM audit_logs");
-	await (client as any).execute("DELETE FROM reports");
-	await (client as any).execute("DELETE FROM notifications");
-	await (client as any).execute("DELETE FROM bookmarks");
-	await (client as any).execute("DELETE FROM follows");
-	await (client as any).execute("DELETE FROM likes");
-	await (client as any).execute("DELETE FROM comments");
-	await (client as any).execute("DELETE FROM posts");
-	await (client as any).execute("DELETE FROM users");
+	const { db, schema } = await import("../src/db");
+	const {
+		auditLogs,
+		reports,
+		notifications,
+		bookmarks,
+		follows,
+		likes,
+		comments,
+		posts,
+		users,
+	} = schema;
+
+	await db.delete(auditLogs);
+	await db.delete(reports);
+	await db.delete(notifications);
+	await db.delete(bookmarks);
+	await db.delete(likes);
+	await db.delete(comments);
+	await db.delete(posts);
+	await db.delete(follows);
+	await db.delete(users);
 });

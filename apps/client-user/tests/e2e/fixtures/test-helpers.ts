@@ -30,6 +30,16 @@ export const TEST_USERS = {
 	},
 };
 
+const ROTATING_USER_KEYS = ["alice", "bob", "charlie", "diana"] as const;
+
+/**
+ * When running Playwright with `PW_WORKERS` > 1 against a shared seeded DB, map each parallel index
+ * to a different seeded account to reduce cross-test interference (profiles, notifications, etc.).
+ */
+export function seededUserKeyForParallelIndex(parallelIndex: number): keyof typeof TEST_USERS {
+	return ROTATING_USER_KEYS[parallelIndex % ROTATING_USER_KEYS.length];
+}
+
 /**
  * Wait for the page to settle after navigation or action.
  * Uses networkidle to ensure React/TanStack hydration completes.

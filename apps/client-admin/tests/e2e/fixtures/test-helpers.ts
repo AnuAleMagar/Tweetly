@@ -20,6 +20,13 @@ export const ADMIN_USERS = {
 	},
 };
 
+const ROTATING_ADMIN_KEYS = ["admin", "moderator"] as const;
+
+/** Pair with `PW_WORKERS` > 1 when each worker should use a distinct seeded admin-capable account. */
+export function seededAdminKeyForParallelIndex(parallelIndex: number): keyof typeof ADMIN_USERS {
+	return ROTATING_ADMIN_KEYS[parallelIndex % ROTATING_ADMIN_KEYS.length];
+}
+
 /**
  * Regular users for testing (should not have admin access)
  */
