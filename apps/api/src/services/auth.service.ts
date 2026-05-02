@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { db, schema } from "../db";
 import { type AuthContext, createSessionToken } from "../middleware/auth";
-import { generateId, hashPassword, verifyPassword } from "./utils";
+import { generateId, hashPassword, isLegacyPasswordHash, verifyPassword } from "./utils";
 
 const { users } = schema;
 
@@ -73,10 +73,19 @@ export async function loginUser(input: LoginInput) {
 		throw new Error(`Account banned: ${user.bannedReason || "No reason provided"}`);
 	}
 
-	// Verify password
+	// Verify password (bcrypt or legacy SHA-256 hex)
 	const valid = await verifyPassword(input.password, user.passwordHash);
 	if (!valid) {
 		throw new Error("Invalid email or password");
+	}
+
+	// Rehash on login so legacy rows migrate without ever reading plaintext from DB
+	if (isLegacyPasswordHash(user.passwordHash)) {
+		const passwordHash = await hashPassword(input.password);
+		await db
+			.update(users)
+			.set({ passwordHash, updatedAt: new Date() })
+			.where(eq(users.id, user.id));
 	}
 
 	// Create session token

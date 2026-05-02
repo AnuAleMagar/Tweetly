@@ -16,6 +16,7 @@
 		"db:seed": "tsx src/db/seed.ts"
 	},
 	"dependencies": {
+		"bcryptjs": "^3.0.2",
 		"@chirp/db-schema": "workspace:*",
 		"@chirp/proto": "workspace:*",
 		"@chirp/shared-types": "workspace:*",
@@ -30,6 +31,7 @@
 		"jsonwebtoken": "^9.0.2"
 	},
 	"devDependencies": {
+		"@types/bcryptjs": "^2.4.6",
 		"@types/jsonwebtoken": "^9.0.9",
 		"@types/node": "^22.10.2",
 		"drizzle-kit": "^0.31.8",

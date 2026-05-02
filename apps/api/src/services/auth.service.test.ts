@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { createTestUser } from "../../tests/helpers";
 import { db, schema } from "../db";
 import { getCurrentUser, loginUser, registerUser } from "./auth.service";
+import { generateId, isLegacyPasswordHash, verifyPassword } from "./utils";
 
 const { users } = schema;
 
@@ -115,6 +117,30 @@ describe("AuthService", () => {
 					password: "password123",
 				}),
 			).rejects.toThrow("Account banned: Violated ToS");
+		});
+
+		it("upgrades legacy SHA-256 password hash to bcrypt after successful login (SEC-001 migration)", async () => {
+			const id = generateId();
+			const email = `legacy-migrate-${id}@example.com`;
+			const username = `leg${id.replace(/[^a-z0-9]/gi, "").slice(-8)}`;
+			const password = "migrateMe#1z";
+			const legacyHex = createHash("sha256").update(`${password}salt`).digest("hex");
+
+			await db.insert(users).values({
+				id,
+				email,
+				username,
+				displayName: "Legacy Row",
+				passwordHash: legacyHex,
+				role: "user",
+			});
+
+			await loginUser({ email, password });
+
+			const row = await db.select().from(users).where(eq(users.id, id)).get();
+			expect(row).toBeDefined();
+			expect(isLegacyPasswordHash(row!.passwordHash)).toBe(false);
+			await expect(verifyPassword(password, row!.passwordHash)).resolves.toBe(true);
 		});
 	});
 
