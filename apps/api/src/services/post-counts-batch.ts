@@ -54,10 +54,12 @@ export const postCountsBatch = {
 			.groupBy(comments.postId);
 
 		for (const row of likeAggregates) {
+			if (row.postId == null) continue;
 			const entry = map.get(row.postId);
 			if (entry) entry.likeCount = Number(row.count);
 		}
 		for (const row of commentAggregates) {
+			if (row.postId == null) continue;
 			const entry = map.get(row.postId);
 			if (entry) entry.commentCount = Number(row.count);
 		}
@@ -68,6 +70,7 @@ export const postCountsBatch = {
 				.from(likes)
 				.where(and(eq(likes.userId, viewerUserId), inArray(likes.postId, uniqueIds)));
 			for (const row of likedRows) {
+				if (row.postId == null) continue;
 				const entry = map.get(row.postId);
 				if (entry) entry.isLiked = true;
 			}
